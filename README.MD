@@ -57,3 +57,8 @@ curl -X 'POST' \
   "betId": 1
 }'
 ```
+
+### AI disclosure
+
+During work on this project chat with mistral AI (https://chat.mistral.ai/chat)
+for discussing about ideas, errors ect. All code was written by human.
