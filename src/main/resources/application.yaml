@@ -1,0 +1,32 @@
+server:
+  port: 9876
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:test
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        trace: false
+        web-allow-others: false
+  kafka:
+    bootstrap-servers: localhost:9092
+  liquibase:
+    change-log: classpath:liquibase/changelog-master.xml
+    enabled: true
+
+app:
+  jackpot:
+    fixed:
+      initial-amount: 1000
+      contribution-percentage: 50.0
+      success-percentage: 20.0
+    variable:
+      initial-amount: 1000
+      maximum-amount: 2000
+

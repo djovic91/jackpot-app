@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="20251125-01-bet-table" author="djovic">
+
+        <createTable tableName="jackpot_bet">
+            <column name="bet_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="jackpot_id" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="stake_amount" type="decimal(19, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="contribution_amount" type="decimal(19, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="current_jackpot_amount" type="decimal(19, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+    <changeSet id="20251125-01-reward-table" author="djovic">
+
+        <createTable tableName="jackpot_reward">
+            <column name="bet_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="jackpot_id" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="jackpot_reward_amount" type="decimal(19, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+    </changeSet>
+</databaseChangeLog>
